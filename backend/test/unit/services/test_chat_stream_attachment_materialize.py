@@ -66,6 +66,7 @@ async def test_materialize_attachment_files_keeps_original_file_when_markdown_co
     upload = _DummyUpload(filename="demo.pdf", content_type="application/pdf", data=b"%PDF-test")
 
     result = await cs._materialize_attachment_files(
+        user_id="u-1",
         thread_id="t-1",
         upload=upload,
         file_name="demo.pdf",
@@ -102,6 +103,7 @@ async def test_materialize_attachment_files_writes_markdown_copy_when_conversion
     upload = _DummyUpload(filename="demo.txt", content_type="text/plain", data=b"hello")
 
     result = await cs._materialize_attachment_files(
+        user_id="u-1",
         thread_id="t-1",
         upload=upload,
         file_name="demo.txt",
