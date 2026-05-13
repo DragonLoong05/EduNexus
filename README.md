@@ -1,233 +1,157 @@
-
 <div align="center">
-<h1>语析 - 基于大模型的知识库与知识图谱智能体开发平台</h1>
 
-[![](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=ffffff)](https://github.com/xerrors/Yuxi/blob/main/docker-compose.yml)
-[![](https://img.shields.io/github/issues/xerrors/Yuxi?color=F48D73)](https://github.com/xerrors/Yuxi/issues)
-[![License](https://img.shields.io/github/license/bitcookies/winrar-keygen.svg?logo=github)](https://github.com/xerrors/Yuxi/blob/main/LICENSE)
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-blue.svg)](https://deepwiki.com/xerrors/Yuxi)
-[![zread](https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff)](https://zread.ai/xerrors/Yuxi)
-[![demo](https://img.shields.io/badge/demo-00A1D6.svg?style=flat&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1DF14BTETq/)
+# 知枢 EduNexus：校园智能知识库 Agent 系统
 
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<a href="https://trendshift.io/repositories/24335" target="_blank"><img src="https://trendshift.io/api/badge/repositories/24335" alt="xerrors%2FYuxi | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+*Campus Knowledge Agent Platform*
 
 </div>
 
-![arch](https://xerrors.oss-cn-shanghai.aliyuncs.com/github/image-20260331204645479.png)
+## 项目简介
 
+知枢 EduNexus 是一个面向高校场景的校园智能知识库 Agent 系统，连接校园文档、课程资料、规章制度、教务通知与办事流程，为学生、教师和管理人员提供可追溯、可配置、可扩展的智能问答与办事引导服务。
 
-**图由 Nano Banana 2 生成*
+> **本项目基于开源 [Yuxi](https://github.com/xerrors/Yuxi) 框架进行二次开发**，保留了 Yuxi 的 RAG、知识图谱、Agent 编排、工具调用、文档解析等核心能力，面向高校场景进行了品牌、场景定位、Agent 模板设计、示例数据和文档层面的定制化改造。
 
-## 核心特性
+## 项目背景
 
-- **智能体开发**：基于 LangGraph，支持子智能体、Skills、MCPs、Tools 与中间件机制
+高校校园中存在大量分散的文档与信息来源：课程资料、规章制度、教务通知、办事流程说明、科研文献等。学生、教师和管理人员在这些信息之间反复查找、比对，效率低下且容易遗漏关键信息。
+
+知枢 EduNexus 致力于将 AI Agent、检索增强生成（RAG）与知识图谱技术引入校园场景，构建一个统一的校园知识服务入口，降低信息获取门槛，提升校园信息服务体验。
+
+## 当前二次开发内容
+
+本项目在 Yuxi v0.6.0 基础上已完成以下品牌与场景化改造：
+
+- **项目品牌**：从"语析 Yuxi"改造为"知枢 EduNexus：校园智能知识库 Agent 系统"
+- **浏览器标题、favicon 与侧边栏 Logo**：已替换为 EduNexus 品牌标识
+- **首页定位**：改造为校园智能知识库 Agent 系统首页，替换了原 Yuxi 开源平台文案
+- **前端旧品牌清理**：已移除首页 GitHub Stars 展示、Yuxi 项目文档入口、设置弹窗 Yuxi Star 卡片、登录页旧项目链接等
+- **默认 AI 身份**：AI 助手默认身份已从"语析"改为"知枢 EduNexus"
+
+## 核心能力
+
+EduNexus 继承了 Yuxi 的完整技术栈，具备以下核心能力：
+
+- **智能体开发**：基于 LangGraph v1，支持子智能体、Skills、MCP、工具调用与中间件机制
 - **知识库（RAG）**：多格式文档上传，支持 Embedding / Rerank 配置及知识库评估
 - **知识图谱**：基于 LightRAG 的图谱构建与可视化，支持属性图谱并参与智能体推理
-- **平台与工程化**：Vue + FastAPI 架构，支持暗黑模式、Docker 与生产级部署
+- **文档解析**：支持 PDF、Word、Markdown、图片等多种格式的智能解析与分块
+- **平台工程化**：Vue 3 + FastAPI 架构，支持暗黑模式、Docker 一键部署与生产级运维
 
+## 校园应用场景
 
-## 你可以用语析做什么？
+知枢 EduNexus 拟围绕以下校园场景提供智能 Agent 服务：
 
-- 构建 **面向真实业务的 RAG + 知识图谱智能体**
-- 将 PDF / Word / Markdown / 图片快速转化为可推理的知识库
-- 自动（LightRAG）或手动构建知识图谱，并用于智能体推理
-- 使用 LangGraph v1 构建多智能体 / 子智能体系统
+| 场景 | 说明 |
+|---|---|
+| 校园问答助手 | 综合校园信息问答，覆盖学习、生活、管理等多方面 |
+| 教务通知助手 | 教务通知解读与查询，帮助师生快速获取关键信息 |
+| 课程资料助手 | 课程资料问答，辅助学生理解课程内容和完成作业 |
+| 规章制度助手 | 学校规章制度问答，帮助快速查找相关政策规定 |
+| 科研资料助手 | 科研文献与资料问答，辅助研究工作开展 |
+| 办事流程助手 | 办事流程引导，围绕请假、证明、竞赛报名、奖学金等提供步骤化指引 |
 
-## 最新动态
+> 以上场景为当前设计方向。部分 Agent 模板仍在规划开发中，具体实现进度参见项目后续更新。
 
+## 技术架构
 
-<details>
-<summary>[2026/04/01] v0.6.0 版本发布</summary>
-
-### 新增
-
-- 重构后端代码 src -> backend/package/yuxi
-- 重构文档解析，统一文档解析体验，并新增 Parser 类
-- 新增 LITE 模式启动，启动时不加载知识库、知识图谱相关模块，可以使用 make up-lite 快捷启动
-- 新增沙盒环境，详见后续文档更新，统一沙盒虚拟路径前缀默认值为 `/home/gem/user-data`
-- 新增基于沙盒的文件系统，前端工作台可以查看文件系统，支持预览（文本、图片、PDF、HTML）、下载文件
-- 新增 `present_artifacts` 内置工具：Agent 可将 `/home/gem/user-data/outputs/` 下的结果文件显式写入 LangGraph state 的 `artifacts` 字段，前端支持在输入框顶部以默认折叠的堆叠卡片展示本轮交付物文件，并保持可下载、可预览能力
-- 新增基于沙盒的知识库只读映射，按“用户可访问知识库 ∩ 当前 Agent 已启用知识库”暴露原始文件与解析后的 Markdown
-- 重构附件系统，直接集成在了沙盒文件系统中，附件上传后直接落盘到沙盒挂载目录
-- 优化前端流式消息体验：新增通用 `useStreamSmoother` 调度层，统一平滑 Agent runs SSE、普通聊天流与审批恢复流中的 `loading` chunk
-- 优化项目文档说明，并添加贡献指南
-- 重构前端 Agent 路由结构，体验更加顺畅，切换更加自然（类 chatgpt 体验）
-- 新增 API Key 认证功能，支持外部系统通过 API Key 调用系统服务
-- 新增 subagents 的支持，支持在 web 中添加 subagents，以及两个内置的子智能体
-- 新增内置Skills reporter，并移除内置 Agent reporter，数据库报表将由 Skills 完成
-- 新增内置 Skills `deep-reporter`，用于指导生成科研报告、行业调研和其他深度分析类长报告
-- 重构内置 Skills/MCP/Subagents 安装/添加/移除机制：内置 skill 支持按需安装、基于 `version + content_hash` 的更新提示与覆盖确认，不再使用服务器级开关切换
-- 新增知识库 PDF、图片的预览功能
-- 重构后端测试目录结构：按 `unit / integration / e2e` 分层迁移现有测试，拆分全局 `conftest.py`，统一测试入口为 `uv run --group test pytest`，并新增独立测试规范文档 `docs/vibe/testing-guidelines.md`
-
-
-### 修复
-
-- 修复 Lightrag 知识库修改配置后，模型没有切换的 bug [#580](https://github.com/xerrors/Yuxi/issues/580)
-- 修复数据库获取接口未过滤文件字段而导致的数据包过大的情况
-- 修复 Thread 未绑定 agent_config_id 导致的历史对话切换后上下文配置错乱的问题
-
-
-</details>
-
-<details>
-<summary>[2026/03/01] v0.5.0 版本发布</summary>
-
-详见 [changelog](docs/develop-guides/changelog.md)
-
-</details>
-
-<details>
-<summary>[2025/12/19] v0.4.0 版本发布</summary>
-
-详见 [changelog](docs/develop-guides/changelog.md)
-
-</details>
-
-<details>
-<summary>[2025/11/05] v0.3.0 版本发布</summary>
-
-详见 [changelog](docs/develop-guides/changelog.md)
-
-</details>
-
-![image-20260326130753514](https://xerrors.oss-cn-shanghai.aliyuncs.com/github/image-20260326130753514.png)
+| 层级 | 技术选型 |
+|---|---|
+| 前端框架 | Vue 3 + Vite + Ant Design Vue |
+| 状态管理 | Pinia |
+| 后端框架 | FastAPI (Python 3.12+) |
+| Agent 编排 | LangGraph v1 |
+| 知识图谱 | LightRAG + Neo4j + Graphology / Sigma.js |
+| 向量数据库 | Milvus |
+| 关系数据库 | PostgreSQL |
+| 缓存 / 任务队列 | Redis |
+| 对象存储 | MinIO |
+| 部署方式 | Docker Compose |
 
 ## 快速开始
 
-克隆代码，并初始化
+### 环境要求
 
-```
-git clone --branch v0.6.0 --depth 1 https://github.com/xerrors/Yuxi.git
+- Docker 及 Docker Compose
+- 8GB 以上可用内存（推荐 16GB）
+
+### 启动步骤
+
+```bash
+# 1. 获取项目代码后进入项目目录
 cd Yuxi
 
-# Linux/macOS
+# 2. 执行初始化脚本
+# Linux / macOS
 ./scripts/init.sh
 
 # Windows PowerShell
 .\scripts\init.ps1
-```
 
-然后需要使用 docker 启动项目
+# 3. 配置环境变量
+# 复制 .env.template 为 .env，填写必要的 API Key
+# 至少需要配置一个模型供应商的 API Key（如 SILICONFLOW_API_KEY）
 
-```
+# 4. 启动所有服务
 docker compose up --build
+
+# 5. 访问系统
+# 前端页面：http://localhost:5173
+# 后端 API：http://localhost:5050
 ```
 
-等待启动完成后，访问 `http://localhost:5173`
+首次启动后，访问 `http://localhost:5173` 进入系统首页。首次运行时需要创建超级管理员账户，然后登录系统进行模型供应商配置、知识库创建和 Agent 配置。
 
-## 示例与演示
+## 使用流程
 
-<table>
-  <tr>
-    <td align="center">
-      <img src="https://xerrors.oss-cn-shanghai.aliyuncs.com/github/image-20260326125852369.png" width="100%" alt="首页"/>
-      <br/>
-      <strong>首页</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/d3e4fe09-fa48-4686-93ea-2c50300ade21" width="100%" alt="Dashboard 统计"/>
-      <br/>
-      <strong>Dashboard 统计</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://xerrors.oss-cn-shanghai.aliyuncs.com/github/image-20260326130528866.png" width="100%" alt="智能体配置"/>
-      <br/>
-      <strong>智能体配置</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/06d56525-69bf-463a-8360-286b2cf8796f" width="100%" alt="知识库调用"/>
-      <br/>
-      <strong>知识库调用</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/0548d89c-15a3-47cf-ba87-1b544f7dd749" width="100%" alt="新建知识库"/>
-      <br/>
-      <strong>新建知识库</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/21396d04-376b-4e9a-8139-eec8c3cc915a" width="100%" alt="知识库管理"/>
-      <br/>
-      <strong>知识库管理</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/fc46a14b-16fb-47ea-84a0-148a451f3012" width="100%" alt="知识图谱"/>
-      <br/>
-      <strong>知识图谱可视化</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/d8b3de51-2854-455b-956f-2ae2d8d5f677" width="100%" alt="项目文档"/>
-      <br/>
-      <strong>项目使用文档</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://xerrors.oss-cn-shanghai.aliyuncs.com/github/image-20260326130404306.png" width="100%" alt="拓展管理"/>
-      <br/>
-      <strong>拓展管理（Skills）</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/9305d7a4-663b-4e5d-a252-211d6caa019b" width="100%" alt="拓展管理（MCPs）"/>
-      <br/>
-      <strong>拓展管理（MCPs）</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/13bd22ea-ddde-4262-8c29-69fb948bce44" width="100%" alt="拓展管理（Skills）"/>
-      <br/>
-      <strong>用户/部门权限管理</strong>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/cc886b04-719e-4abd-807d-e9955080003d" width="100%" alt="拓展管理（MCPs）"/>
-      <br/>
-      <strong>模型供应商配置</strong>
-    </td>
-  </tr>
-</table>
+1. **配置模型供应商**：在"设置 → 模型配置"中添加至少一个可用的模型供应商
+2. **创建知识库**：在"知识库"页面创建知识库并上传校园文档（课程资料、规章制度、通知公告等）
+3. **配置 Agent**：在"智能体"页面创建或配置校园 Agent，关联知识库和工具
+4. **开始对话**：在 Agent 对话页面进行校园知识问答和办事流程咨询
+5. **知识图谱**（可选）：构建校园知识图谱，增强智能体推理能力
 
+## 项目截图
 
+> 后续将补充知枢 EduNexus 的首页、登录页、知识库问答页、校园 Agent 配置页截图。
 
-## 致谢
+## 后续规划
 
-本项目参考并引用了以下优秀开源项目，在此致以诚挚的感谢：
+- 完善 6 类校园 Agent 模板的 Prompt 和内置配置
+- 添加校园示例知识库文档（含免责声明）
+- 改造 VitePress 文档站为 EduNexus 使用手册
+- 校园场景知识库评估基准建设
+- 校园问答安全与合规约束的进一步完善
 
-- [LightRAG](https://github.com/HKUDS/LightRAG) - 直接引入作为图谱构建与检索的基础包
-- [DeepAgents](https://github.com/IDEA-CCNL/DeepAgents) - 直接引入作为深度智能体框架
-- [DeerFlow](https://github.com/bytedance/deer-flow) - 参考了其 Sandbox 智能体架构的实现思路
-- [RAGflow](https://github.com/infiniflow/ragflow) - 参考了其文档 Text Chunking 的分块策略
-- [LangGraph](https://github.com/langchain-ai/langgraph) - 多智能体编排框架，本项目的核心架构基础
-- 项目 Logo 由 Nano Banana 2 生成
+## 致谢与开源声明
 
-## 参与贡献
+### 关于 Yuxi
 
-感谢所有贡献者的支持！
+本项目基于开源 [Yuxi](https://github.com/xerrors/Yuxi) 框架进行二次开发，面向高校场景进行了品牌、场景、Agent 模板、示例数据和文档层面的定制化改造。
 
-<a href="https://github.com/xerrors/Yuxi/contributors">
-  <img src="https://contrib.rocks/image?repo=xerrors/Yuxi&max=100&columns=10" />
-</a>
+Yuxi 原项目采用 MIT 许可证开源，在此对 Yuxi 项目的作者和贡献者表示诚挚感谢。没有 Yuxi 提供的优秀技术架构和工程基础，知枢 EduNexus 的开发将需要从零开始。
 
+### 上游项目致谢
 
-## Star History
+本项目（及 Yuxi 原项目）参考并引用了以下优秀开源项目：
 
-[![Star History Chart](https://api.star-history.com/svg?repos=xerrors/Yuxi)](https://star-history.com/#xerrors/Yuxi)
+- [LightRAG](https://github.com/HKUDS/LightRAG) — 图谱构建与检索的基础包
+- [DeepAgents](https://github.com/IDEA-CCNL/DeepAgents) — 深度智能体框架
+- [DeerFlow](https://github.com/bytedance/deer-flow) — 参考了其 Sandbox 智能体架构的实现思路
+- [RAGflow](https://github.com/infiniflow/ragflow) — 参考了其文档 Text Chunking 的分块策略
+- [LangGraph](https://github.com/langchain-ai/langgraph) — 多智能体编排框架，本项目的核心架构基础
 
-## 📄 许可证
+在此向上游项目致以诚挚的感谢。
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+## 许可证
+
+本项目采用 MIT 许可证。详见 [LICENSE](LICENSE) 文件。
 
 ---
 
 <div align="center">
 
-**如果这个项目对您有帮助，请不要忘记给我们一个 ⭐️**
+**知枢 EduNexus — 让校园知识触手可及**
 
 </div>
