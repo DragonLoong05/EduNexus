@@ -16,7 +16,7 @@
             alt="logo"
             class="brand-logo"
           />
-          <div class="header-title">{{ branding.name || organization.name || 'Yuxi' }}</div>
+          <div class="header-title">{{ branding.name || organization.name || 'EduNexus' }}</div>
         </div>
         <div class="header-actions">
           <div
