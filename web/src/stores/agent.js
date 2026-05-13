@@ -400,13 +400,16 @@ export const useAgentStore = defineStore(
       }
     }
 
-    async function createAgentConfigProfile({ name, setDefault = false, fromCurrent = true } = {}) {
+    async function createAgentConfigProfile({ name, setDefault = false, fromCurrent = true, systemPrompt = null } = {}) {
       const targetAgentId = selectedAgentId.value
       if (!targetAgentId) return null
       if (!userStore.isAdmin) return null
       if (!name) throw new Error('配置名称不能为空')
 
       const baseContext = fromCurrent ? { ...agentConfig.value } : {}
+      if (systemPrompt) {
+        baseContext.system_prompt = systemPrompt
+      }
 
       const response = await agentApi.createAgentConfigProfile(targetAgentId, {
         name,

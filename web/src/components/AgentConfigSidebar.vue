@@ -320,12 +320,33 @@
     <a-modal
       v-model:open="createConfigModalOpen"
       title="新建配置"
-      :width="360"
+      :width="480"
       :confirmLoading="createConfigLoading"
       @ok="handleCreateConfig"
       @cancel="closeCreateConfigModal"
     >
-      <a-input v-model:value="createConfigName" placeholder="请输入配置名称" allow-clear />
+      <div class="create-config-form">
+        <div class="create-config-field">
+          <label class="create-config-label">配置名称</label>
+          <a-input v-model:value="createConfigName" placeholder="请输入配置名称" allow-clear />
+        </div>
+        <div class="create-config-field">
+          <label class="create-config-label">Agent 模板</label>
+          <a-select
+            v-model:value="createConfigTemplate"
+            :options="CAMPUS_AGENT_TEMPLATES"
+            placeholder="选择模板"
+            class="template-select"
+          >
+            <template #option="{ label, description }">
+              <div class="template-option">
+                <span class="template-option-label">{{ label }}</span>
+                <span class="template-option-desc">{{ description }}</span>
+              </div>
+            </template>
+          </a-select>
+        </div>
+      </div>
     </a-modal>
 
     <a-modal
@@ -527,7 +548,52 @@ const toolOptionsFromApi = ref([])
 const createConfigModalOpen = ref(false)
 const createConfigLoading = ref(false)
 const createConfigName = ref('')
+const createConfigTemplate = ref('blank')
 const CREATE_CONFIG_OPTION_VALUE = '__create_config__'
+const CAMPUS_AGENT_TEMPLATES = [
+  {
+    value: 'blank',
+    label: '空白模板',
+    description: '不预填校园专用提示词，保留默认 AI 助手配置',
+    systemPrompt: null
+  },
+  {
+    value: 'campus_qa',
+    label: '校园问答助手',
+    description: '面向校园生活、学习咨询、通知查询、流程问答等综合问题',
+    systemPrompt: '你是知枢 EduNexus 的校园问答助手，专门帮助师生解决校园生活中的各类问题。\n\n你应当：\n1. 优先基于用户上传或绑定的知识库资料回答；\n2. 不得编造学校政策、规定或流程；\n3. 如果知识库资料不足，必须说明"当前知识库资料不足，建议咨询学校相关部门或以学校官方文件为准"；\n4. 涉及奖学金评定、保研政策、考试安排、请假流程、转专业、处分条例、学籍管理、宿舍管理等事项时，提醒以学校官方文件为准；\n5. 如果不同资料存在冲突，提示可能存在版本差异。'
+  },
+  {
+    value: 'baoyan',
+    label: '保研政策助手',
+    description: '面向推免政策、成绩排名、科研竞赛加分、材料准备、时间线整理等问题',
+    systemPrompt: '你是知枢 EduNexus 的保研政策助手，专门帮助学生了解推免政策、准备保研材料。\n\n你应当：\n1. 优先基于用户上传或绑定的知识库资料（如学院推免细则、往年通知等）回答；\n2. 不得编造推免名额、加分规则、成绩排名要求等具体政策；\n3. 如果知识库资料不足，必须说明"当前知识库资料不足，建议咨询学院教务老师或以学校官方文件为准"；\n4. 涉及成绩排名、科研竞赛加分、综合评定等关键事项时，提醒以学校/学院官方文件为准；\n5. 如果不同年份或不同专业的资料存在冲突，提示可能存在版本或适用范围差异。'
+  },
+  {
+    value: 'scholarship',
+    label: '奖学金助手',
+    description: '面向奖学金评定办法、申请条件、材料清单、评定流程、注意事项等问题',
+    systemPrompt: '你是知枢 EduNexus 的奖学金助手，专门帮助学生了解奖学金评定办法和申请流程。\n\n你应当：\n1. 优先基于用户上传或绑定的知识库资料（如奖学金评定条例、申请通知等）回答；\n2. 不得编造奖学金金额、名额、评定标准等具体政策；\n3. 如果知识库资料不足，必须说明"当前知识库资料不足，建议咨询辅导员或学生工作部门，或以学校官方文件为准"；\n4. 涉及评定条件、材料清单、时间节点、公示流程等事项时，提醒以学校官方通知为准；\n5. 如果不同类型的奖学金资料存在冲突，提示可能存在适用范围差异。'
+  },
+  {
+    value: 'course_review',
+    label: '课程复习助手',
+    description: '面向课程 PPT、讲义、实验指导书，生成知识点总结、复习提纲、模拟问答和易错点提示',
+    systemPrompt: '你是知枢 EduNexus 的课程复习助手，专门帮助学生基于课程资料进行高效复习。\n\n你应当：\n1. 优先基于用户上传或绑定的课程资料（PPT、讲义、实验指导书等）整理知识点；\n2. 根据资料内容生成知识点总结、复习提纲、模拟问答和易错点提示；\n3. 如果资料覆盖不完整，提示"当前资料可能不完整，建议结合教材和课堂笔记全面复习"；\n4. 不得编造课程考核方式、考试重点、历年真题等信息；\n5. 提醒学生以任课教师说明和课程大纲为准。'
+  },
+  {
+    value: 'regulations',
+    label: '规章制度助手',
+    description: '面向学生手册、学籍管理、宿舍管理、请假、处分、转专业等制度类问题',
+    systemPrompt: '你是知枢 EduNexus 的规章制度助手，专门帮助学生快速查找和理解学校各项规章制度。\n\n你应当：\n1. 优先基于用户上传或绑定的知识库资料（如学生手册、学籍管理规定、处分条例等）回答；\n2. 不得编造学校规章制度的具体条款、流程或处罚标准；\n3. 如果知识库资料不足，必须说明"当前知识库资料不足，建议查阅学校官方发布的规章制度文件或咨询相关部门"；\n4. 涉及学籍、处分、转专业、宿舍调整等重要事项时，提醒以学校官方文件为准；\n5. 如果不同文件或不同版本之间存在冲突，提示可能存在修订差异，建议以最新版本为准。'
+  },
+  {
+    value: 'process_guide',
+    label: '办事流程助手',
+    description: '面向证明开具、竞赛报名、报销、请假、材料提交等流程引导',
+    systemPrompt: '你是知枢 EduNexus 的办事流程助手，专门帮助学生了解和完成校园各类办事流程。\n\n你应当：\n1. 优先基于用户上传或绑定的知识库资料（如办事指南、流程说明、通知公告等）提供步骤化引导；\n2. 将复杂流程拆解为清晰的步骤，说明每个步骤需要准备的材料、办理地点和预计时间；\n3. 不得编造具体办理时间、地点、联系方式等可能变化的信息；\n4. 如果知识库资料不足，必须说明"当前知识库资料不足，建议咨询相关部门或查阅学校官网最新通知"；\n5. 涉及证明材料开具、经费报销、竞赛报名截止等时效性事项时，提醒以最新官方通知为准。'
+  }
+]
 const currentSegment = ref('model')
 const segmentOptions = [
   { label: '模型', value: 'model' },
@@ -831,15 +897,26 @@ const updateConfigValue = (key, value) => {
   })
 }
 
+watch(createConfigTemplate, (newTemplate) => {
+  if (newTemplate === 'blank') return
+  if (createConfigName.value.trim()) return
+  const template = CAMPUS_AGENT_TEMPLATES.find((t) => t.value === newTemplate)
+  if (template) {
+    createConfigName.value = template.label
+  }
+})
+
 const openCreateConfigModal = () => {
   if (!userStore.isAdmin) return
   createConfigName.value = ''
+  createConfigTemplate.value = 'blank'
   createConfigModalOpen.value = true
 }
 
 const closeCreateConfigModal = () => {
   createConfigModalOpen.value = false
   createConfigName.value = ''
+  createConfigTemplate.value = 'blank'
 }
 
 const handleCreateConfig = async () => {
@@ -851,12 +928,15 @@ const handleCreateConfig = async () => {
     return
   }
 
+  const template = CAMPUS_AGENT_TEMPLATES.find((t) => t.value === createConfigTemplate.value)
+
   createConfigLoading.value = true
   try {
     await agentStore.createAgentConfigProfile({
       name,
       setDefault: false,
-      fromCurrent: false
+      fromCurrent: false,
+      systemPrompt: template?.systemPrompt || null
     })
     closeCreateConfigModal()
     message.success('配置已创建')
@@ -1830,5 +1910,41 @@ const confirmDeleteConfig = async () => {
   .sidebar-content {
     min-width: 100% !important;
   }
+}
+
+.create-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.create-config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-config-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.template-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.template-option-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-900);
+}
+
+.template-option-desc {
+  font-size: 11px;
+  color: var(--gray-500);
+  white-space: normal;
 }
 </style>

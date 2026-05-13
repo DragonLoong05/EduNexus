@@ -2,8 +2,8 @@
   <a-modal v-model:open="visible" title="添加文件" width="800px" @cancel="handleCancel">
     <template #footer>
       <div class="footer-container">
-        <a-button type="link" class="help-link-btn" @click="openDocLink">
-          <CircleHelp :size="14" /> 文档处理说明
+        <a-button type="link" class="help-link-btn" @click="showFormatHint = !showFormatHint">
+          <CircleHelp :size="14" /> {{ showFormatHint ? '收起提示' : '文档解析提示' }}
         </a-button>
         <div class="footer-buttons">
           <a-button key="back" @click="handleCancel">取消</a-button>
@@ -120,6 +120,29 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 文件解析提示面板 -->
+      <div v-if="showFormatHint" class="format-hint-panel">
+        <a-alert type="info" :show-icon="true" :closable="true" @close="showFormatHint = false">
+          <template #message>文档解析提示</template>
+          <template #description>
+            <ul class="format-hint-list">
+              <li>支持常见文档与数据格式，如 PDF、DOCX、Markdown、TXT、图片、CSV、XLSX、PPTX、HTML、JSON、ZIP 等</li>
+              <li>复杂排版文档建议转换为结构更清晰的 PDF、Markdown 或 TXT 后上传</li>
+              <li>扫描版 PDF 或图片建议启用 OCR 以提取文本内容</li>
+              <li>较大的 PDF 建议先拆分后上传</li>
+              <li>Markdown 文件建议使用 UTF-8 编码</li>
+              <li>含个人信息、成绩、证件号或学校内部文件等敏感内容时，不建议上传到第三方在线转换工具</li>
+            </ul>
+            <div class="format-hint-external">
+              <p class="external-tool-notice">该工具为第三方在线工具，非 EduNexus 内置服务。请勿上传包含个人隐私、成绩、证件号或学校内部资料的敏感文件。</p>
+              <a-button size="small" href="https://tools.pdf24.org/zh/" target="_blank" rel="noopener noreferrer">
+                可选：打开 PDF 格式转换工具
+              </a-button>
+            </div>
+          </template>
+        </a-alert>
       </div>
 
       <!-- PDF/图片OCR提醒 (Alert样式优化) -->
@@ -1205,13 +1228,7 @@ const getAuthHeaders = () => {
   return userStore.getAuthHeaders()
 }
 
-const openDocLink = () => {
-  window.open(
-    'https://xerrors.github.io/Yuxi/advanced/document-processing.html',
-    '_blank',
-    'noopener'
-  )
-}
+const showFormatHint = ref(false)
 
 const chunkData = async () => {
   if (!databaseId.value) {
@@ -2045,5 +2062,32 @@ const chunkData = async () => {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+.format-hint-panel {
+  margin-bottom: 16px;
+}
+
+.format-hint-list {
+  margin: 0 0 12px 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.8;
+
+  li {
+    margin-bottom: 2px;
+  }
+}
+
+.format-hint-external {
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.external-tool-notice {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  color: var(--gray-500);
+  line-height: 1.5;
 }
 </style>
